@@ -1,17 +1,14 @@
 import NotificationsSaveCard from "@/components/notifications-save-card";
+import TimeDropdown from "@/components/time-dropdown";
 import { useAllUsersData } from "@/hooks/api/use-all-users-data";
-import { useColorsForUI } from "@/hooks/use-colors-for-ui";
 import { msToTime } from "@/lib/utils/frontend-converters";
 import { useDeleteRunner } from "@/providers/notifications/hooks/api/use-delete-runner";
 import { useSettingsForToken } from "@/providers/notifications/hooks/api/use-settings-for-token";
 import { useUpdateRunner } from "@/providers/notifications/hooks/api/use-update-runner";
-import { Ionicons } from "@expo/vector-icons";
 import { revalidateLogic, useForm } from "@tanstack/react-form";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
-import { SymbolView } from "expo-symbols";
 import { useEffect, useMemo } from "react";
-import { Alert, Platform, Pressable, ScrollView, Switch, Text, TouchableOpacity, View } from "react-native";
-import * as DropdownMenu from "zeego/dropdown-menu";
+import { Alert, Platform, Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { z } from "zod";
 
 // Default values in milliseconds
@@ -132,7 +129,6 @@ type NotificationFormData = z.infer<typeof notificationFormSchema>;
 
 const RunnerSettingsPage = () => {
   const { id: runnerId } = useLocalSearchParams<{ id: string }>();
-  const { tintColor } = useColorsForUI();
   const { data: tokenSettings } = useSettingsForToken();
   const { data: users } = useAllUsersData();
   const router = useRouter();
@@ -326,38 +322,12 @@ const RunnerSettingsPage = () => {
                                         <Text className="text-lg font-semibold text-black dark:text-[#ECEDEE]">
                                           {setting.label}
                                         </Text>
-                                        <DropdownMenu.Root>
-                                          <DropdownMenu.Trigger>
-                                            <TouchableOpacity className="flex flex-row items-center gap-1">
-                                              <Text className="text-xl font-semibold text-black dark:text-[#ECEDEE]">
-                                                {formatTimeDisplay(currentValue)}
-                                              </Text>
-                                              {Platform.OS === "ios" && (
-                                                <SymbolView
-                                                  name="chevron.up.chevron.down"
-                                                  tintColor={tintColor}
-                                                  size={16}
-                                                />
-                                              )}
-                                              {Platform.OS === "android" && (
-                                                <Ionicons name="chevron-expand-outline" color={tintColor} size={16} />
-                                              )}
-                                            </TouchableOpacity>
-                                          </DropdownMenu.Trigger>
-                                          <DropdownMenu.Content>
-                                            {allOptions.map((value) => (
-                                              <DropdownMenu.Item
-                                                key={String(value)}
-                                                onSelect={() => timingField.handleChange(value)}
-                                              >
-                                                <DropdownMenu.ItemTitle>
-                                                  {formatTimeDisplay(value)}
-                                                </DropdownMenu.ItemTitle>
-                                                {currentValue === value && <DropdownMenu.ItemIndicator />}
-                                              </DropdownMenu.Item>
-                                            ))}
-                                          </DropdownMenu.Content>
-                                        </DropdownMenu.Root>
+                                        <TimeDropdown
+                                          value={currentValue}
+                                          options={allOptions}
+                                          formatOption={formatTimeDisplay}
+                                          onChange={(value) => timingField.handleChange(value)}
+                                        />
                                       </View>
                                     </View>
                                   );
