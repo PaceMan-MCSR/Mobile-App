@@ -1,7 +1,7 @@
 import { useColorsForUI } from "@/hooks/use-colors-for-ui";
 import { useColorScheme } from "nativewind";
 import { useEffect } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Platform, Pressable, Text, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -53,7 +53,10 @@ const NotificationsSaveCard = ({ message, actionButtons, visible = true }: Notif
         animatedStyle,
         {
           position: "absolute",
-          bottom: insets.bottom + 16,
+          bottom: Platform.select({
+            ios: insets.bottom + 16,
+            android: 16,
+          }),
           left: 0,
           right: 0,
           zIndex: 1000,
