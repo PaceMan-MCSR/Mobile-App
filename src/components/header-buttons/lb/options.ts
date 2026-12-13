@@ -9,6 +9,9 @@ export const leaderboardFilters = [
   { key: "season-3", label: "Trophy - Season 3" },
   { key: "season-4", label: "Trophy - Season 4" },
   { key: "season-5", label: "Trophy - Season 5" },
+  { key: "season-6", label: "Trophy - Season 6" },
+  { key: "season-7", label: "Trophy - Season 7" },
+  { key: "season-8", label: "Trophy - Season 8" },
 ] as const;
 
 export type LeaderboardType = (typeof leaderboardFilters)[number]["key"];

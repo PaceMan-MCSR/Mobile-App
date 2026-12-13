@@ -74,6 +74,9 @@ export const lbIdToName = new Map<string, string>([
   ["season-3", "Trophy - Season 3"],
   ["season-4", "Trophy - Season 4"],
   ["season-5", "Trophy - Season 5"],
+  ["season-6", "Trophy - Season 6"],
+  ["season-7", "Trophy - Season 7"],
+  ["season-8", "Trophy - Season 8"],
 ]);
 
 export const statsDaysToName = new Map<number, string>([
