@@ -87,7 +87,7 @@ const NOTIFICATION_SETTINGS: NotificationSetting[] = [
     key: "v1_16_1_credits",
     label: "Completion",
     defaultValue: DEFAULT_VALUES.credits,
-    minMs: 480000, // 8:00
+    minMs: 420000, // 7:00
     maxMs: 780000, // 13:00
   },
 ];
@@ -121,7 +121,7 @@ const notificationFormSchema = z.object({
   v1_16_1_credits: z.union([
     z.literal(ALL_OPTION_VALUE),
     z.literal(OFF_OPTION_VALUE),
-    z.number().min(480000).max(780000),
+    z.number().min(420000).max(780000),
   ]),
 });
 

@@ -84,7 +84,7 @@ const NOTIFICATION_SETTINGS: NotificationSetting[] = [
     key: "v1_16_1_credits",
     label: "Completion",
     defaultValue: DEFAULT_VALUES.v1_16_1_credits,
-    minMs: 480000, // 8:00
+    minMs: 420000, // 7:00
     maxMs: 780000, // 13:00
   },
 ];
@@ -98,7 +98,7 @@ const notificationFormSchema = z.object({
   v1_16_1_first_portal: z.union([z.literal(OFF_OPTION_VALUE), z.number().min(240000).max(420000)]),
   v1_16_1_enter_stronghold: z.union([z.literal(OFF_OPTION_VALUE), z.number().min(360000).max(540000)]),
   v1_16_1_enter_end: z.union([z.literal(OFF_OPTION_VALUE), z.number().min(360000).max(600000)]),
-  v1_16_1_credits: z.union([z.literal(OFF_OPTION_VALUE), z.number().min(480000).max(780000)]),
+  v1_16_1_credits: z.union([z.literal(OFF_OPTION_VALUE), z.number().min(420000).max(780000)]),
 });
 
 type NotificationFormData = z.infer<typeof notificationFormSchema>;
