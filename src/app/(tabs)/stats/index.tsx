@@ -71,7 +71,7 @@ const StatsPage = () => {
   );
 
   // LOADING
-  if (isStatsLoading || (searchQuery.trim() && isUsersLoading)) {
+  if (isStatsLoading || !stats || (searchQuery.trim() && isUsersLoading)) {
     return (
       <>
         <Header />
@@ -91,7 +91,7 @@ const StatsPage = () => {
   }
 
   // NO ENTRIES
-  if (!stats!.length) {
+  if (!stats.length) {
     return (
       <>
         <Header />

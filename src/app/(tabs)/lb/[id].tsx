@@ -50,7 +50,7 @@ const LeaderboardPage = () => {
   );
 
   // LOADING
-  if (isLoading) {
+  if (isLoading || !leaderboard) {
     return (
       <>
         <Header />
@@ -70,7 +70,7 @@ const LeaderboardPage = () => {
   }
 
   // NO ENTRIES
-  if (!leaderboard!.length) {
+  if (!leaderboard.length) {
     return (
       <>
         <Header />

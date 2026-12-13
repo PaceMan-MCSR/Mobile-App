@@ -74,7 +74,7 @@ const HomePage = () => {
   );
 
   // LOADING
-  if (isLoading)
+  if (isLoading || !liveruns)
     return (
       <>
         <Header />
@@ -92,7 +92,7 @@ const HomePage = () => {
     );
 
   // NO ONE ON PACE
-  if (!liveruns!.length)
+  if (!liveruns.length)
     return (
       <>
         <Header />
