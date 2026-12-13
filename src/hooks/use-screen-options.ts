@@ -2,7 +2,7 @@
 Inspired from https://github.com/arunabhverma/expo-native-header-and-bottom-tabs/blob/main/hooks/useScreenOptions.ts
 */
 import { useColorsForUI } from "@/hooks/use-colors-for-ui";
-import type { NativeStackNavigationOptions } from "@react-navigation/native-stack";
+import type { NativeStackNavigationOptions } from "expo-router";
 import { isLiquidGlassAvailable } from "expo-glass-effect";
 import { useColorScheme } from "nativewind";
 import { Platform } from "react-native";
