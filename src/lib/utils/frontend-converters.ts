@@ -100,7 +100,7 @@ export const statsCategoryToName = new Map<string, string>([
 ]);
 
 export const statsTypeToName = new Map<string, string>([
-  ["count", "Count"],
+  ["qty", "Count"],
   ["average", "Average"],
   ["fastest", "Time"],
   ["conversion", "Conversions"],

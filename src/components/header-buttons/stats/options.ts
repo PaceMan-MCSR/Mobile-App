@@ -1,5 +1,5 @@
 export const sortByFilters = [
-  { key: "count", label: "Count" },
+  { key: "qty", label: "Count" },
   { key: "average", label: "Average" },
   { key: "fastest", label: "Fastest" },
   { key: "conversion", label: "Conversion" },

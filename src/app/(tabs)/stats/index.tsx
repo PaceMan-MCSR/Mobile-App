@@ -19,7 +19,7 @@ const StatsPage = () => {
   }>({
     days: 30,
     category: "nether",
-    type: "count",
+    type: "qty",
   });
 
   const { data: stats, refetch, isLoading: isStatsLoading, isError: isStatsError, isRefetching } = useStatsData(params);

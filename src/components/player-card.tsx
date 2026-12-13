@@ -6,7 +6,7 @@ import { Text, TouchableOpacity, View } from "react-native";
 
 // TODO: Fix this type declaration
 interface PlayerCardProps {
-  type: "leaderboard" | "trophy" | "search" | "count" | "average" | "fastest" | "conversion";
+  type: "leaderboard" | "trophy" | "search" | "qty" | "average" | "fastest" | "conversion";
   index?: number;
   uuid: string;
   nickname: string;
@@ -49,7 +49,7 @@ const PlayerCard = ({ type = "leaderboard", index, uuid, nickname, score, time, 
         {/* TIMESTAMP (PB | SPLIT TIME) */}
         {type !== "search" && (
           <Text className={`text-xl font-bold ${getRankColor(index!)}`}>
-            {type === "count" && `${score}`}
+            {type === "qty" && `${score}`}
             {type === "trophy" && `${score} pts`}
             {type === "conversion" && `${score?.toPrecision(4)}%`}
             {(type === "leaderboard" || type === "fastest" || type === "average") && msToTime(time!)}

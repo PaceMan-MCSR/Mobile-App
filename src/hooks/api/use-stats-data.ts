@@ -4,7 +4,7 @@ import { useSegments } from "expo-router";
 interface StatsProps {
   days: number;
   category: string;
-  type: "count" | "average" | "fastest" | "conversion";
+  type: "qty" | "average" | "fastest" | "conversion";
 }
 
 export const useStatsData = ({ days, category, type }: StatsProps) => {
