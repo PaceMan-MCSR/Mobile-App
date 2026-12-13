@@ -21,7 +21,7 @@ import { useMMKVBoolean, useMMKVString } from "react-native-mmkv";
 const queryClient = new QueryClient();
 
 export const unstable_settings = {
-  initialRouteName: "(tabs)",
+  anchor: "(tabs)",
 };
 
 export default function RootLayout() {
@@ -50,7 +50,10 @@ export default function RootLayout() {
   }, []);
 
   // Update Theme
-  useEffect(() => setColorScheme(theme as "light" | "dark" | "system"), [theme]);
+  // Skip until MMKV has a theme: Android's Appearance module rejects a null/undefined scheme.
+  useEffect(() => {
+    if (theme) setColorScheme(theme as "light" | "dark" | "system");
+  }, [theme]);
 
   // React Query DevTools
   useReactQueryDevTools(queryClient);
