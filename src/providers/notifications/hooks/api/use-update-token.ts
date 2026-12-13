@@ -141,14 +141,14 @@ export const useUpdateToken = () => {
       const queryKey = ["token-settings", expoToken];
       // Rollback on error
       queryClient.setQueryData(queryKey, context.previousData);
-      queryClient.fetchQuery({ queryKey });
+      queryClient.invalidateQueries({ queryKey });
     },
     onSettled: () => {
       if (!expoToken) return;
 
       const queryKey = ["token-settings", expoToken];
       // Refetch to ensure consistency
-      queryClient.fetchQuery({ queryKey });
+      queryClient.invalidateQueries({ queryKey });
     },
   });
 

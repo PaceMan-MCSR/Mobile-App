@@ -84,11 +84,11 @@ export const useAddRunner = () => {
       if (!context || typeof context !== "object" || !("previousData" in context)) return;
       const queryKey = ["token-settings", expoToken];
       queryClient.setQueryData(queryKey, context.previousData);
-      queryClient.fetchQuery({ queryKey });
+      queryClient.invalidateQueries({ queryKey });
     },
     onSettled: () => {
       const queryKey = ["token-settings", expoToken];
-      queryClient.fetchQuery({ queryKey });
+      queryClient.invalidateQueries({ queryKey });
     },
   });
 
