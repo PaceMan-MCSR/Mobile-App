@@ -1,84 +1,45 @@
 import { useColorsForUI } from "@/hooks/use-colors-for-ui";
 import { storage } from "@/lib/utils/mmkv";
-import { createNativeBottomTabNavigator } from "@bottom-tabs/react-navigation";
-import { withLayoutContext } from "expo-router";
-import { Platform } from "react-native";
+import * as Haptics from "expo-haptics";
+import { NativeTabs } from "expo-router/native-tabs";
 import { useMMKVBoolean } from "react-native-mmkv";
-const Tabs = withLayoutContext(createNativeBottomTabNavigator().Navigator);
 
 export default function TabsLayout() {
   const [haptics] = useMMKVBoolean("settings-haptics", storage);
   const { tintColor, backgroundColor, tabBarTintColor } = useColorsForUI();
 
   return (
-    <Tabs
-      labeled
-      hapticFeedbackEnabled={haptics}
-      tabBarActiveTintColor={tintColor}
-      activeIndicatorColor={tabBarTintColor}
-      disablePageAnimations={Platform.select({
-        ios: false,
-        android: true,
-      })}
-      tabBarStyle={{
-        backgroundColor: Platform.select({
-          ios: undefined,
-          android: backgroundColor,
-        }),
+    <NativeTabs
+      labelVisibilityMode="labeled"
+      tintColor={tintColor}
+      indicatorColor={tabBarTintColor}
+      backgroundColor={process.env.EXPO_OS === "android" ? backgroundColor : undefined}
+      screenListeners={{
+        tabPress: () => {
+          if (haptics) Haptics.selectionAsync();
+        },
       }}
     >
       {/* HOME SCREEN - PACE */}
-      <Tabs.Screen
-        name="(home)"
-        options={{
-          headerShown: false,
-          tabBarLabel: "PaceMan.gg",
-          tabBarIcon: Platform.select({
-            ios: () => ({ sfSymbol: "stopwatch" }),
-            android: ({ focused }: { focused: boolean }) =>
-              focused ? require("@/assets/svgs/stopwatch.svg") : require("@/assets/svgs/stopwatch-outline.svg"),
-          }),
-        }}
-      />
+      <NativeTabs.Trigger name="(home)">
+        <NativeTabs.Trigger.Label>PaceMan.gg</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="stopwatch" md="timer" />
+      </NativeTabs.Trigger>
       {/* LEADERBOARD SCREEN */}
-      <Tabs.Screen
-        name="lb"
-        options={{
-          headerShown: false,
-          tabBarLabel: "Leaderboard",
-          tabBarIcon: Platform.select({
-            ios: () => ({ sfSymbol: "medal" }),
-            android: ({ focused }: { focused: boolean }) =>
-              focused ? require("@/assets/svgs/trophy.svg") : require("@/assets/svgs/trophy-outline.svg"),
-          }),
-        }}
-        initialParams={{ id: "monthly" }}
-      />
+      <NativeTabs.Trigger name="lb">
+        <NativeTabs.Trigger.Label>Leaderboard</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="medal" md="trophy" />
+      </NativeTabs.Trigger>
       {/* STATS SCREEN */}
-      <Tabs.Screen
-        name="stats"
-        options={{
-          headerShown: false,
-          tabBarLabel: "Stats",
-          tabBarIcon: Platform.select({
-            ios: () => ({ sfSymbol: "chart.bar" }),
-            android: ({ focused }: { focused: boolean }) =>
-              focused ? require("@/assets/svgs/stats-chart.svg") : require("@/assets/svgs/stats-chart-outline.svg"),
-          }),
-        }}
-      />
-      <Tabs.Screen
-        name="settings"
-        options={{
-          headerShown: false,
-          tabBarLabel: "Settings",
-          tabBarIcon: Platform.select({
-            ios: () => ({ sfSymbol: "gear" }),
-            android: ({ focused }: { focused: boolean }) =>
-              focused ? require("@/assets/svgs/cog.svg") : require("@/assets/svgs/cog-outline.svg"),
-          }),
-        }}
-      />
-    </Tabs>
+      <NativeTabs.Trigger name="stats">
+        <NativeTabs.Trigger.Label>Stats</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="chart.bar" md="bar_chart" />
+      </NativeTabs.Trigger>
+      {/* SETTINGS SCREEN */}
+      <NativeTabs.Trigger name="settings">
+        <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="gear" md="settings" />
+      </NativeTabs.Trigger>
+    </NativeTabs>
   );
 }

@@ -7,7 +7,7 @@ import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { forwardRef, useCallback, useMemo } from "react";
 import { Platform, Text, TouchableOpacity, View } from "react-native";
-import { useBottomTabBarHeight } from "react-native-bottom-tabs";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 interface PaceBottomSheetProps {
   selected: string | null;
@@ -20,7 +20,7 @@ interface PaceBottomSheetProps {
 const PaceBottomSheet = forwardRef<BottomSheet, PaceBottomSheetProps>(
   ({ selected, params, renderBackdrop, onSheetChanges }, ref) => {
     const router = useRouter();
-    const bottomTabBarHeight = useBottomTabBarHeight();
+    const insets = useSafeAreaInsets();
     const { data: liveruns } = useLiverunsData(params);
     const selectedPace = liveruns?.find((liveruns) => liveruns.worldId === selected);
 
@@ -57,7 +57,7 @@ const PaceBottomSheet = forwardRef<BottomSheet, PaceBottomSheetProps>(
         onChange={handleSheetChange}
       >
         <BottomSheetView
-          style={{ paddingBottom: Platform.select({ ios: bottomTabBarHeight, android: 0 }) }}
+          style={{ paddingBottom: Platform.select({ ios: insets.bottom, android: 0 }) }}
           className="flex flex-1 rounded-t-2xl bg-white px-4 dark:bg-[#1f2937]"
         >
           {/* PLAYER AVATAR + NAME + TWITCH BUTTON */}
