@@ -38,7 +38,7 @@ export default {
   expo: {
     name: appName,
     slug: "PaceManGG",
-    version: "1.2.1",
+    version: "1.2.2",
     orientation: "portrait",
     newArchEnabled: true,
     icon: "./assets/icons/icon.png",
