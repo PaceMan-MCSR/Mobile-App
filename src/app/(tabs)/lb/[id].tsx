@@ -13,13 +13,15 @@ import { FlatList, RefreshControl, Text, View } from "react-native";
 const filters = Array.from(lbIdToName.keys());
 
 const LeaderboardPage = () => {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id: rawId } = useLocalSearchParams<{ id?: string }>();
+  // The tab opens this route without an id on first visit, so fall back to "monthly".
+  const id = rawId && filters.includes(rawId) ? rawId : "monthly";
   const router = useRouter();
   const [params, setParams] = useState({
-    filter: filters.indexOf(id) !== -1 ? filters.indexOf(id) : 2,
+    filter: filters.indexOf(id),
     removeDuplicates: true,
     date: Date.now(),
-    season: filters.includes(id) && id.startsWith("season") ? id : "current",
+    season: id.startsWith("season") ? id : "current",
   });
 
   const { data: leaderboard, refetch, isLoading, isError, isRefetching } = useLeaderboardData(params);
@@ -35,18 +37,16 @@ const LeaderboardPage = () => {
   };
 
   useEffect(() => {
-    if (filters.includes(id)) {
-      setParams((prevParams) => ({
-        ...prevParams,
-        filter: filters.indexOf(id),
-        season: !["daily", "weekly", "monthly", "all"].includes(id) ? id : "current",
-      }));
-    }
+    setParams((prevParams) => ({
+      ...prevParams,
+      filter: filters.indexOf(id),
+      season: !["daily", "weekly", "monthly", "all"].includes(id) ? id : "current",
+    }));
   }, [id]);
 
   // TOP HEADER
   const Header = () => (
-    <HeaderButtonLB onSelect={handleSelect} leaderboard={(id as LeaderboardType) ?? "monthly"} />
+    <HeaderButtonLB onSelect={handleSelect} leaderboard={id as LeaderboardType} />
   );
 
   // LOADING
